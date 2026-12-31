@@ -27,7 +27,8 @@ const bank=[
 ["En quelle année Twitter a-t-il été lancé ?","2006",["2004","2006","2009","2011"],"X / Twitter"]
 ];
 const $=id=>document.getElementById(id);
-const localServer=typeof io!=="undefined";\nconst socket=localServer?io():{emit(){},on(){}};
+const localServer=typeof io!=="undefined";
+const socket=localServer?io():{emit(){},on(){}};
 let roomId=null,playerName="",questions=[],index=0,score=0,locked=false,isMulti=false,isHost=false,timerHandle=null,secondsLeft=15;
 function show(id){["home","lobby","game","end"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
 function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
