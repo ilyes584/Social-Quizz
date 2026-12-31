@@ -62,7 +62,7 @@ io.on("connection", socket => {
   socket.on("disconnect",()=>leave(socket));
 });
 function leave(socket){
-  const code=socket.data.room;if(!code)return;const room=rooms.get(code);socket.data.room=null;
+  const code=socket.data.room;if(!code)return;const room=rooms.get(code);socket.data.room=null;socket.leave(code);
   if(!room)return;room.players.delete(socket.id);
   if(room.players.size===0){rooms.delete(code);return;}
   if(room.host===socket.id)room.host=room.players.keys().next().value;
