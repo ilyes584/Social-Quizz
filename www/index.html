@@ -27,7 +27,7 @@ const bank=[
 ["En quelle année Twitter a-t-il été lancé ?","2006",["2004","2006","2009","2011"],"X / Twitter"]
 ];
 const $=id=>document.getElementById(id);
-const socket=io();
+const localServer=typeof io!=="undefined";\nconst socket=localServer?io():{emit(){},on(){}};
 let roomId=null,playerName="",questions=[],index=0,score=0,locked=false,isMulti=false,isHost=false;
 function show(id){["home","lobby","game","end"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
 function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
@@ -39,8 +39,8 @@ function next(){index++;if(index<questions.length){renderQuestion();return}show(
 function renderBoard(list){$("leaderboard").innerHTML=list.map((p,i)=>'<div class="leader"><span>'+(i+1)+'. '+escapeHtml(p.name)+'</span><b>'+p.score+'/10</b></div>').join("")}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function lobby(list){$("lobbyPlayers").innerHTML=list.map(p=>'<div class="leader">👤 '+escapeHtml(p.name)+' <span>connecté</span></div>').join("")}
-function create(){playerName=$("playerName").value.trim()||"Joueur";socket.emit("create-room",{name:playerName})}
-function join(){playerName=$("playerName").value.trim()||"Joueur";socket.emit("join-room",{name:playerName,code:$("joinCode").value.trim().toUpperCase()})}
+function create(){if(!localServer){alert("Pour jouer en multijoueur local, ouvre cette page avec l’adresse IP de l’ordinateur qui héberge SOCIAL QUIZ.");return}playerName=$("playerName").value.trim()||"Joueur";socket.emit("create-room",{name:playerName})}
+function join(){if(!localServer){alert("Pour jouer en multijoueur local, ouvre cette page avec l’adresse IP de l’ordinateur qui héberge SOCIAL QUIZ.");return}playerName=$("playerName").value.trim()||"Joueur";socket.emit("join-room",{name:playerName,code:$("joinCode").value.trim().toUpperCase()})}
 function begin(){socket.emit("start-room",{code:roomId})}
 function leave(){socket.emit("leave-room");roomId=null;show("home")}
 socket.on("room-created",data=>{roomId=data.code;isHost=true;isMulti=true;questions=data.questions;index=0;score=0;$("roomCode").textContent=roomId;$("beginMulti").classList.remove("hidden");show("lobby");lobby(data.players)});
