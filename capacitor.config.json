@@ -1,0 +1,6 @@
+{
+  "appId": "com.socialquiz.app",
+  "appName": "SOCIAL QUIZ",
+  "webDir": ".",
+  "bundledWebRuntime": false
+}
