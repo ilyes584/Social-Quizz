@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#17102b">
+<link rel="manifest" href="./manifest.webmanifest">
 <meta name="description" content="SOCIAL QUIZ - teste tes connaissances sur les réseaux sociaux et Internet.">
 <title>SOCIAL QUIZ</title>
 <style>
@@ -39,4 +40,5 @@ function show(){locked=false;let q=questions[index];$("counter").textContent="Qu
 function answer(btn,a){if(locked)return;locked=true;let q=questions[index];[...$("answers").children].forEach(b=>{b.disabled=true;if(b.textContent===q[1])b.classList.add("correct")});if(a===q[1])score++;else btn.classList.add("wrong");$("score").textContent="Score : "+score;$("nextBtn").classList.remove("hidden")}
 function next(){index++;if(index<questions.length)show();else{$("game").classList.add("hidden");$("end").classList.remove("hidden");$("result").textContent="Ton score : "+score+"/10"}}
 $("startBtn").onclick=start;$("nextBtn").onclick=next;$("againBtn").onclick=start;
+if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js"));
 </script></body></html>
