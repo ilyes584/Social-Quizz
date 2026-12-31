@@ -4,31 +4,38 @@ Quiz responsive en français sur les réseaux sociaux, Internet et la culture we
 
 ## Fonctionnalités
 - Mode solo : 10 questions tirées au hasard.
-- Interface plus colorée et adaptée aux mobiles.
-- Mode multijoueur : création d'un salon privé avec code, entrée par code, liste des joueurs et classement en direct.
-- Chaque joueur répond sur son propre appareil. Les questions du salon sont partagées.
+- Interface colorée adaptée aux téléphones, tablettes et ordinateurs.
+- Multijoueur local : un ordinateur héberge les salons, chaque joueur utilise son propre téléphone.
+- Salons privés par code, jusqu'à 20 joueurs, questions communes et classement du salon.
 
-## Activer le multijoueur (obligatoire une seule fois)
-Le mode solo fonctionne tout de suite. Pour les salons en ligne, il faut relier le site à un projet Firebase gratuit :
+## Démarrer le multijoueur local (sans Firebase)
 
-1. Crée un projet sur https://console.firebase.google.com/.
-2. Dans Authentication > Sign-in method, active **Anonymous**.
-3. Dans Firestore Database, crée une base de données.
-4. Copie les règles du fichier `firestore.rules` dans l'onglet Rules de Firestore, puis publie-les.
-5. Dans les paramètres du projet, crée une application Web et copie sa configuration.
-6. Remplace les valeurs `REMPLACE_MOI` et `TON-PROJET` dans `www/firebase-config.js` par les valeurs de ta configuration Firebase.
-7. Vérifie que GitHub Pages est activé : Settings > Pages > Build and deployment > Source : GitHub Actions.
+Tous les appareils doivent être connectés au même Wi-Fi. L'ordinateur héberge le serveur et doit rester allumé pendant la partie.
 
-La configuration Firebase Web est destinée à être publique dans une application web. Les règles Firestore sont indispensables : ne publie pas une base avec des règles ouvertes à tout le monde.
+1. Sur l'ordinateur, installe Node.js LTS : https://nodejs.org/.
+2. Télécharge ce dépôt depuis GitHub et décompresse-le.
+3. Ouvre un terminal dans le dossier du projet.
+4. Exécute :
+   ```bash
+   cd server
+   npm install
+   npm start
+   ```
+5. Trouve l'adresse IP locale de l'ordinateur :
+   - Windows : dans Invite de commandes, tape `ipconfig` et repère « Adresse IPv4 » sous Wi-Fi.
+   - macOS : Réglages Système > Wi-Fi > Détails > Adresse IP.
+   - Linux : tape `hostname -I` dans le terminal.
+6. Sur chaque téléphone, ouvre le navigateur et entre `http://ADRESSE-IP:3000` (remplace ADRESSE-IP par l'adresse trouvée, par exemple `http://192.168.1.25:3000`).
+7. Dans SOCIAL QUIZ, chacun choisit Multijoueur et entre son pseudo. Un joueur crée le salon, les autres saisissent le code. L'hôte lance la partie.
 
-## Déploiement
-Le workflow `.github/workflows/pages.yml` publie le contenu de `www` sur GitHub Pages. Après chaque modification sur `main`, GitHub relance le déploiement.
+Si le pare-feu demande une autorisation, autorise Node.js sur le réseau privé. Évite le Wi-Fi invité, qui peut empêcher les appareils de communiquer.
 
-## APK Android
-Le workflow `.github/workflows/main.yml` génère un APK de débogage. Dans Actions, ouvre le workflow **Build SOCIAL QUIZ APK**, puis télécharge l'artefact `SOCIAL-QUIZ-APK`.
+## À savoir
+- Aucun compte, Firebase ou accès Internet n'est requis pour les parties locales, mais le Wi-Fi doit fonctionner.
+- Les salons et scores sont conservés en mémoire : ils disparaissent lorsque le serveur s'arrête.
+- Le serveur local n'est pas accessible depuis l'extérieur du réseau Wi-Fi.
+- Le mode solo reste disponible depuis le site publié sur GitHub Pages. Pour le multijoueur local, il faut ouvrir l'adresse IP de l'ordinateur hôte.
+- Sur téléphone, le navigateur peut proposer « Ajouter à l'écran d'accueil ».
 
-## Limites actuelles
-- Les salons sont limités à 10 questions et le score est individuel.
-- Le classement est celui des joueurs du salon courant, pas encore un classement mondial permanent.
-- La création des salons en ligne nécessite la configuration Firebase décrite plus haut.
-- Le jeu n'intègre pas encore de fil d'actualités en direct.
+## GitHub Pages et APK Android
+GitHub Pages publie le mode solo. Le mode multijoueur local doit être ouvert depuis l'adresse LAN du serveur, car GitHub Pages ne peut pas accéder au serveur qui tourne sur ton ordinateur.
